@@ -15,11 +15,15 @@ Want to keep the surprise? Choose "All" for a normal draw.
 ## Good to know
 
 - **Works with cards from other mods.** They are sorted automatically.
-- **Made for Pick N Cards.** If you pick several cards, you choose a stat before each one.
+- **Works with Pick N Cards.** If you pick several cards, you choose a stat before each one.
 - **A card can be in several categories.** *Glass Cannon* doubles your damage but cuts your health, so it is in both. Read the card before you take it!
 - **"Ammo" only shows improvements**, because many cards slow your reload a little for an unrelated effect.
 - **Not enough cards in a category?** The hand is completed with other cards.
 - **Your friends do not need it.** It only changes your own draw.
+
+## Not tested yet
+
+These should work, but nobody has confirmed them in a real game: online games where some players do not have StatPicker, PickTimer (its countdown should start after you choose a stat), and bots from RoundsWithBots. Tell me [on GitHub](https://github.com/Druineau1/RoundsMod/issues) if something goes wrong.
 
 ## Options
 

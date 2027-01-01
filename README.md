@@ -17,11 +17,15 @@ Envie de garder la surprise ? Choisis « Toutes », et la pioche redevient norma
 ## Bon à savoir
 
 - **Il marche avec les cartes des autres mods.** Elles sont classées automatiquement.
-- **Il est prévu pour Pick N Cards.** Si tu prends plusieurs cartes, tu choisis une stat avant chacune.
+- **Il marche avec Pick N Cards.** Si tu prends plusieurs cartes, tu choisis une stat avant chacune.
 - **Une carte peut être dans plusieurs catégories.** *Glass Cannon* double tes dégâts mais réduit tes PV : elle est donc dans « Dégâts » et dans « PV et survie ». Lis bien la carte avant de la prendre !
 - **« Munitions » ne montre que des améliorations**, car beaucoup de cartes ralentissent un peu le rechargement sans rapport avec leur effet.
 - **Pas assez de cartes dans une catégorie ?** La main est complétée avec d'autres cartes.
 - **Tes amis n'ont pas besoin de l'installer.** Il ne change que ta pioche.
+
+## Pas encore testé
+
+Ces cas devraient marcher, mais n'ont pas été confirmés en partie : le jeu en ligne avec des joueurs qui n'ont pas StatPicker, PickTimer (son chrono doit démarrer après le choix de la stat) et les bots de RoundsWithBots. Un souci ? [Signale-le ici](https://github.com/Druineau1/RoundsMod/issues).
 
 ## Installer
 

@@ -48,15 +48,41 @@ Trois maquettes comparées : cartes en arc, bandeau d'icônes, roue. Les **carte
 | 0.2.1 | Munitions : bonus uniquement | Profil v.1 : menu, touches et filtre validés |
 | 0.3.0 | Menu en cartes | Profil v.1, aucune erreur de StatPicker dans le journal |
 | 0.3.1 | Rappel des touches retiré | Profil v.1 : plusieurs choix par manche avec Pick N Cards validés |
+| 1.0.0 | Même code que la 0.3.1, avec l'icône définitive et les notes de version | À importer une fois avant publication |
 
 ### Blocage du profil v.2
 
 Ce profil (157 mods) se fige pendant le chargement, avant le menu principal. Il se fige aussi avec StatPicker désactivé : le mod n'est pas en cause. Piste non confirmée : SandboxImprovements, qui prépare un aperçu de chaque carte.
 
-### Reste à faire avant la 1.0.0
+### Présentation
 
-- Souris.
-- PickTimer et bots, dans un petit profil dédié.
-- Partie en ligne avec un joueur qui n'a pas le mod.
-- Main complétée quand une catégorie est trop petite : testée hors du jeu seulement.
-- Lien du dépôt dans `package/manifest.json`, icône définitive, puis publication.
+Le README a été réécrit pour des joueurs : le principe en trois étapes, puis les points utiles, et la technique tout en bas. Une version anglaise suit le même plan pour Thunderstore. L'image du menu est une illustration tirée de la maquette ([banner.html](../assets/banner.html)), pas une capture du jeu.
+
+Pas de PRD ni d'issues : le projet est petit et mené par une seule personne. Les issues GitHub serviront après la publication, pour les bugs signalés.
+
+### Méthode
+
+- **Comprendre un autre mod** : lire son code sur GitHub s'il existe, sinon décompiler sa `.dll` avec `ilspycmd`.
+- **Vérifier le classement** : `BepInEx/config/StatPicker/cards.tsv`, réécrit à chaque lancement.
+- **Chercher une erreur** : `BepInEx/LogOutput.log` dans le dossier du profil. Celles de sdnuor, CHC, ModdingUtils et du son existent sans lien constaté avec StatPicker.
+- **Attribuer un blocage** : relancer le même profil sans StatPicker avant de chercher plus loin.
+
+## Pour reprendre
+
+La version 1.0.0 est prête, mais pas publiée. Elle a été préparée sans attendre les essais ci-dessous ; les deux README les signalent comme non confirmés.
+
+### Essais restants
+
+1. Dans un petit profil avec Pick N Cards, PickTimer et RoundWithBots : le chrono ne démarre qu'après le choix de la catégorie, et le bot choisit ses cartes sans ouvrir le menu.
+2. À la souris : survoler une carte la sélectionne, cliquer la valide.
+3. En ligne, avec un joueur qui n'a pas StatPicker mais a les mêmes autres mods.
+
+La main complétée quand une catégorie est trop petite n'est testée que hors du jeu.
+
+### Publication
+
+1. Créer un compte Thunderstore et choisir un nom d'équipe : il fera partie de l'adresse du mod.
+2. Importer `dist/StatPicker-1.0.0.zip` dans un profil et vérifier qu'il se charge.
+3. Publier ce zip sur Thunderstore, dans la communauté ROUNDS.
+4. Dans le README, remplacer « pas encore sur Thunderstore » par le lien du mod.
+5. Si possible, remplacer l'illustration du README par une vraie capture.

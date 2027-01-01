@@ -42,4 +42,4 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 - [ ] **3. Filtre.** Fini quand une catégorie ne donne que ses cartes, et qu'une main trop grande est complétée. *Filtre validé en jeu (0.2.1, v.1) ; complément testé hors du jeu seulement.*
 - [ ] **4. Menu et PickTimer.** Fini quand le menu marche au clavier, à la manette et à la souris, et que le chrono démarre après le choix. *Touches validées (0.2.1, v.1), menu en cartes affiché sans erreur (0.3.0, v.1) ; plusieurs choix par manche validés (0.3.1, v.1) ; restent la souris et PickTimer.*
 - [ ] **5. Tests en jeu.** Profil v.1, petit profil avec PickTimer et bots, puis en ligne avec un joueur sans le mod.
-- [ ] **6. Paquet.** Zip importé dans le manager ; publication seulement après accord.
+- [x] **6. Paquet.** Zip importé dans le manager ; publication seulement après accord. *1.0.0 prête, non publiée.*
