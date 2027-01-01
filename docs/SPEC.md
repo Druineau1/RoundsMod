@@ -48,7 +48,8 @@ Un loadout est un build sauvegardé, présenté comme une carte au nom stylisé 
 
 - **Tirage** (vérifié dans le code, à confirmer en jeu) : choisir nous-mêmes, sans rareté, autant de cartes du loadout que de places dans la main, puis ne laisser passer qu'elles dans le filtre actuel. Une main ne contient jamais deux fois la même carte, donc toutes sortent, avec ou sans PickPhaseImprovements. Une carte présente 3 fois dans le loadout n'apparaît qu'une fois par main.
 - **Réseau** : confirmer que les autres joueurs n'ont pas besoin du mod.
-- **Mesure des stats** : trouver comment lire les valeurs de départ du joueur.
+- **Mesure des stats** (codée, à confirmer en jeu) : les valeurs de départ viennent des méthodes `ResetStats` du jeu. Pour les stats qui partent de 0, comptent comme « deux fois mieux » : 4 rebonds, 50 % de vol de vie, 10 PV/s de régénération. Voir [PlayerGains.cs](../src/StatPicker/PlayerGains.cs).
+- **Sauvegarde** : un fichier texte par loadout dans `BepInEx/config/StatPicker/loadouts`.
 
 ## Contraintes techniques
 

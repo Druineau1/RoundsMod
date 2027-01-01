@@ -29,9 +29,7 @@ namespace StatPicker
         {
             TextMeshProUGUI text = new GameObject("Text").AddComponent<TextMeshProUGUI>();
             Place(text.rectTransform, parent, position, size);
-            // The game's font may lack accented letters; the default one is used then.
-            if (font && font.HasCharacters(content)) { text.font = font; }
-            text.text = content;
+            Write(text, content, font);
             text.color = Color.white;
             text.alignment = TextAlignmentOptions.Center;
             text.raycastTarget = false;
@@ -39,6 +37,13 @@ namespace StatPicker
             text.fontSizeMin = 14f;
             text.fontSizeMax = fontSize;
             return text;
+        }
+
+        public static void Write(TextMeshProUGUI text, string content, TMP_FontAsset font)
+        {
+            // The game's font may lack accented letters; the default one is used then.
+            text.font = font && font.HasCharacters(content) ? font : TMP_Settings.defaultFontAsset;
+            text.text = content;
         }
 
         public static void Place(RectTransform rect, Transform parent, Vector2 position, Vector2 size)

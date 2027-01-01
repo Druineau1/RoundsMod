@@ -4,14 +4,16 @@ using UnityEngine.UI;
 
 namespace StatPicker
 {
-    /// <summary>One category, drawn as a small card that lifts when selected.</summary>
+    /// <summary>One entry of the menu, drawn as a small card that lifts when selected.</summary>
     internal class CategoryCard : MonoBehaviour
     {
         private static readonly Color Dark = new Color(0.13f, 0.114f, 0.192f);
         private static readonly Color Ink = new Color(0.09f, 0.078f, 0.122f);
 
         private static readonly Vector2 Size = new Vector2(180f, 270f);
-        private const float Spacing = 195f;
+        private const float MaxSpacing = 195f;
+        // Keeps the whole hand on screen, whatever the number of cards.
+        private const float MaxWidth = 1700f;
         private const float Drop = 7.5f;
         private const float Tilt = 2.5f;
         private const float Lift = 51f;
@@ -25,27 +27,30 @@ namespace StatPicker
         private Image icon;
         private TextMeshProUGUI title;
         private TextMeshProUGUI count;
+        private TMP_FontAsset font;
         private Color color;
         private float fromCenter;
+        private float spacing;
         private float delay;
         private bool available;
         private bool selected;
 
         public RectTransform Rect { get; private set; }
 
-        public static CategoryCard Create(Transform parent, int index, int total, StatCategory category, int cards, TMP_FontAsset font)
+        public static CategoryCard Create(Transform parent, int index, int total, MenuEntry entry, TMP_FontAsset font)
         {
-            CategoryCard card = new GameObject(category.ToString()).AddComponent<CategoryCard>();
-            card.Build(parent, index, total, category, cards, font);
+            CategoryCard card = new GameObject(entry.Label).AddComponent<CategoryCard>();
+            card.Build(parent, index, total, entry, font);
             return card;
         }
 
-        private void Build(Transform parent, int index, int total, StatCategory category, int cards, TMP_FontAsset font)
+        private void Build(Transform parent, int index, int total, MenuEntry entry, TMP_FontAsset textFont)
         {
-            int style = System.Array.IndexOf(CategoryStyle.Order, category);
-            color = CategoryStyle.Colors[style];
-            available = cards > 0;
+            font = textFont;
+            color = entry.Color;
+            available = entry.Cards > 0;
             fromCenter = index - (total - 1) / 2f;
+            spacing = Mathf.Min(MaxSpacing, MaxWidth / Mathf.Max(1, total - 1));
             delay = index * AppearStagger;
 
             fill = MenuParts.Picture(transform, CategoryStyle.CardFill, Vector2.zero, Size);
@@ -53,12 +58,18 @@ namespace StatPicker
             MenuParts.Place(Rect, parent, RestPosition() + Vector2.down * AppearOffset, Size);
 
             MenuParts.Picture(transform, CategoryStyle.CardBorder, Vector2.zero, Size).color = color;
-            icon = MenuParts.Picture(transform, CategoryStyle.Icons[style], new Vector2(0f, 62f), new Vector2(88f, 88f));
-            title = MenuParts.Text(transform, Texts.Of(category), new Vector2(0f, -38f), new Vector2(156f, 70f), 30f, font);
-            count = MenuParts.Text(transform, cards.ToString(), new Vector2(0f, -98f), new Vector2(156f, 36f), 27f, font);
+            icon = MenuParts.Picture(transform, entry.Icon, new Vector2(0f, 62f), new Vector2(88f, 88f));
+            title = MenuParts.Text(transform, entry.Label, new Vector2(0f, -38f), new Vector2(156f, 70f), 30f, font);
+            count = MenuParts.Text(transform, entry.Cards.ToString(), new Vector2(0f, -98f), new Vector2(156f, 36f), 27f, font);
 
             gameObject.AddComponent<CanvasGroup>().alpha = available ? 1f : 0.35f;
             Select(false);
+        }
+
+        public void SetTexts(string newTitle, string newCount)
+        {
+            MenuParts.Write(title, newTitle, font);
+            MenuParts.Write(count, newCount, font);
         }
 
         public void Select(bool value)
@@ -90,7 +101,7 @@ namespace StatPicker
 
         private Vector2 RestPosition()
         {
-            return new Vector2(fromCenter * Spacing, 20f - fromCenter * fromCenter * Drop);
+            return new Vector2(fromCenter * spacing, 20f - fromCenter * fromCenter * Drop);
         }
     }
 }

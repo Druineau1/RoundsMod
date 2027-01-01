@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace StatPicker
 {
-    /// <summary>Hand of category cards, used with the same controls as the cards, or with the mouse.</summary>
+    /// <summary>Hand of category cards, plus one to save the build, used with the same controls as the cards, or with the mouse.</summary>
     internal class CategoryMenu : MonoBehaviour
     {
         private const float FadeTime = 0.15f;
@@ -20,7 +20,7 @@ namespace StatPicker
         private static CategoryMenu current;
 
         private readonly List<CategoryCard> cards = new List<CategoryCard>();
-        private StatCategory[] shown;
+        private List<MenuEntry> entries;
         private CanvasGroup group;
         private bool[] available;
         private CardChoice choice;
@@ -54,7 +54,7 @@ namespace StatPicker
             List<StatCategory> categories = allowed.Select(CardClassifier.Classify).ToList();
             int CountOf(StatCategory entry) => entry == StatCategory.None ? allowed.Count : categories.Count(c => (c & entry) != 0);
 
-            shown = CategoryStyle.Order;
+            StatCategory[] shown = CategoryStyle.Order;
             if (Plugin.RandomStats.Value)
             {
                 List<StatCategory> filled = shown.Where(e => e != StatCategory.None && CountOf(e) > 0).ToList();
@@ -64,15 +64,16 @@ namespace StatPicker
                 shown = shown.Where(e => e == StatCategory.None || offer.Contains(e)).ToArray();
             }
 
-            int[] counts = shown.Select(CountOf).ToArray();
-            available = counts.Select(c => c > 0).ToArray();
+            CategoryStyle.Load();
+            entries = shown.Select(e => MenuEntry.Of(e, CountOf(e))).ToList();
+            entries.Add(MenuEntry.Save(player));
+            available = entries.Select(e => e.Cards > 0).ToArray();
 
             LastChoices.TryGetValue(player.playerID, out StatCategory last);
             selected = System.Array.IndexOf(shown, last);
             // The last choice may not be offered this time.
             if (selected < 0 || !available[selected]) { selected = 0; }
 
-            CategoryStyle.Load();
             group = gameObject.AddComponent<CanvasGroup>();
             Canvas canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -90,9 +91,9 @@ namespace StatPicker
             // Cards change their drawing order, so they get a parent of their own.
             var hand = new GameObject("Cards").AddComponent<RectTransform>();
             MenuParts.Place(hand, transform, Vector2.zero, Vector2.zero);
-            for (int i = 0; i < shown.Length; i++)
+            for (int i = 0; i < entries.Count; i++)
             {
-                cards.Add(CategoryCard.Create(hand, i, shown.Length, shown[i], counts[i], font));
+                cards.Add(CategoryCard.Create(hand, i, entries.Count, entries[i], font));
             }
 
             lastDirection = ReadDirection();
@@ -150,8 +151,29 @@ namespace StatPicker
 
         private void Confirm()
         {
-            LastChoices[player.playerID] = shown[selected];
-            Close(shown[selected]);
+            // Saving disables its own entry, which stays selected until the player moves.
+            if (!available[selected]) { return; }
+
+            if (entries[selected].IsSave)
+            {
+                Save();
+                return;
+            }
+            LastChoices[player.playerID] = entries[selected].Category;
+            Close(entries[selected].Category);
+        }
+
+        /// <summary>Does not use up the pick: the menu stays open.</summary>
+        private void Save()
+        {
+            Loadout saved = LoadoutStore.Save(player);
+            if (saved == null)
+            {
+                cards[selected].SetTexts(Texts.Save, Texts.NotSaved);
+                return;
+            }
+            cards[selected].SetTexts(saved.Name, Texts.Saved);
+            available[selected] = false;
         }
 
         private void Close(StatCategory result)

@@ -20,11 +20,15 @@ namespace StatPicker
             Hex(0x5cbcff), Hex(0x98a2ff), Hex(0x3fd9cb), Hex(0xe08dff)
         };
 
+        public static readonly Color SaveColor = Hex(0xff8fc7);
+
         private const int IconSize = 128;
         private const int CardWidth = 360;
         private const int CardHeight = 540;
 
         public static Sprite[] Icons { get; private set; }
+
+        public static Sprite SaveIcon { get; private set; }
 
         public static Sprite CardFill { get; private set; }
 
@@ -43,6 +47,7 @@ namespace StatPicker
             }
 
             Icons = Order.Select((_, i) => Cut(texture, i * IconSize, 0, IconSize, IconSize)).ToArray();
+            SaveIcon = Cut(texture, 768, IconSize, IconSize, IconSize);
             CardBorder = Cut(texture, 370, IconSize, CardWidth, CardHeight);
             CardFill = Cut(texture, 0, IconSize, CardWidth, CardHeight);
         }

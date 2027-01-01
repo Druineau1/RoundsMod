@@ -51,6 +51,7 @@ namespace StatPicker
             dataFolder = Path.Combine(Paths.ConfigPath, Name);
             Directory.CreateDirectory(dataFolder);
             Overrides.Load(Path.Combine(dataFolder, "overrides.txt"));
+            LoadoutStore.Init(Path.Combine(dataFolder, "loadouts"));
 
             new Harmony(Id).PatchAll();
         }

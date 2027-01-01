@@ -6,6 +6,12 @@ namespace StatPicker
 
         public static string All => French ? "Toutes" : "All";
 
+        public static string Save => French ? "Sauver le loadout" : "Save loadout";
+
+        public static string Saved => French ? "Sauvé !" : "Saved!";
+
+        public static string NotSaved => French ? "Échec" : "Failed";
+
         private static bool French => Plugin.UseFrench.Value;
 
         public static string Of(StatCategory category)
