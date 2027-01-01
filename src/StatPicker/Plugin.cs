@@ -1,0 +1,80 @@
+using System;
+using System.Collections;
+using System.IO;
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using HarmonyLib;
+using UnboundLib;
+using UnboundLib.Utils.UI;
+using UnityEngine;
+
+namespace StatPicker
+{
+    [BepInDependency("com.willis.rounds.unbound", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency("pykess.rounds.plugins.moddingutils", BepInDependency.DependencyFlags.HardDependency)]
+    // Makes the base game respect the card validation that the filter relies on.
+    [BepInDependency("pykess.rounds.plugins.cardchoicespawnuniquecardpatch", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInPlugin(Id, Name, Version)]
+    [BepInProcess("Rounds.exe")]
+    public class Plugin : BaseUnityPlugin
+    {
+        public const string Id = "druineau.rounds.statpicker";
+        public const string Name = "StatPicker";
+        public const string Version = "0.3.1";
+
+        internal static ManualLogSource Log { get; private set; }
+
+        internal static ConfigEntry<bool> FilterEnabled { get; private set; }
+
+        internal static ConfigEntry<bool> UseFrench { get; private set; }
+
+        private string dataFolder;
+
+        private void Awake()
+        {
+            Log = Logger;
+            FilterEnabled = Config.Bind("General", "Enabled", true, "Ask for a stat category before each card draw.");
+            UseFrench = Config.Bind("General", "French", false, "Show the category menu in French.");
+
+            dataFolder = Path.Combine(Paths.ConfigPath, Name);
+            Directory.CreateDirectory(dataFolder);
+            Overrides.Load(Path.Combine(dataFolder, "overrides.txt"));
+
+            new Harmony(Id).PatchAll();
+        }
+
+        private void Start()
+        {
+            // Only the local player's draw changes, so others do not need the mod.
+            Unbound.RegisterClientSideMod(Id);
+            Unbound.AddAllCardsCallback(_ => StartCoroutine(WriteReport()));
+            Unbound.RegisterMenu(Name, () => { }, BuildOptions, null, true);
+            CardFilter.Register();
+            SpecialDraws.Init();
+            PickTimerSupport.Init();
+            Log.LogInfo($"{Name} {Version} loaded");
+        }
+
+        private static void BuildOptions(GameObject menu)
+        {
+            MenuHandler.CreateText(Name, menu, out _);
+            MenuHandler.CreateToggle(FilterEnabled.Value, "Choose a stat before each card", menu, value => FilterEnabled.Value = value, 40);
+            MenuHandler.CreateToggle(UseFrench.Value, "Menu en français", menu, value => UseFrench.Value = value, 40);
+        }
+
+        private IEnumerator WriteReport()
+        {
+            // Some mods still register cards in the frames after this callback.
+            yield return new WaitForSecondsRealtime(3f);
+            try
+            {
+                CardReport.Write(Path.Combine(dataFolder, "cards.tsv"));
+            }
+            catch (Exception e)
+            {
+                Log.LogError($"Could not write the card report: {e}");
+            }
+        }
+    }
+}

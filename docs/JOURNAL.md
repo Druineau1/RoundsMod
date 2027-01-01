@@ -1,0 +1,59 @@
+# Journal du projet
+
+Résumé des échanges qui ont mené au mod. Les règles en vigueur sont dans [SPEC.md](SPEC.md) ; ce fichier garde le contexte et les pistes écartées.
+
+## 1er janvier 2027
+
+### Idée de départ
+
+Lors de la sélection de cartes, demander d'abord quel type de carte on veut, selon la stat recherchée. Exemple : choisir « dégâts » ne propose que des cartes qui touchent aux dégâts. Le mod doit être compatible avec Pick N Cards et avec les cartes de n'importe quel mod.
+
+### Recherche
+
+Lecture du code de PickNCards, UnboundLib et ModdingUtils, et décompilation de la pioche du jeu et des mods qui la modifient. À retenir :
+
+- ModdingUtils offre une règle « cette carte est-elle autorisée ? » partagée par les mods : c'est le point d'accroche du filtre.
+- Les auteurs n'écrivent pas les stats de la même façon : 145 libellés différents dans 8 mods de cartes.
+- Aucun mod équivalent repéré sur Thunderstore, et le nom StatPicker y était libre.
+
+### Choix faits, et pistes écartées
+
+| Question | Choix | Écarté |
+|---|---|---|
+| Quelles cartes dans une catégorie ? | Bonus et malus | Bonus seulement ; une seule stat principale par carte |
+| Combien de catégories ? | 8, plus « Toutes » | Une quinzaine, plus précises ; une par libellé |
+| Multijoueur ? | Facultatif pour chaque joueur | Obligatoire pour tous ; solo uniquement |
+| Trop peu de cartes ? | Compléter avec des cartes normales | Main réduite ; catégorie bloquée |
+| Quand demander ? | Avant chaque carte | Une fois par manche ; une fois par partie |
+| Limite de temps ? | Aucune, le chrono de PickTimer attend | Un tiers du temps de PickTimer |
+| Où chercher la stat ? | Valeurs réelles et lignes de stats | Description de la carte |
+| Diffusion ? | Privé, puis Thunderstore | Publication immédiate |
+
+Conséquence acceptée du multijoueur facultatif : un joueur qui a le mod construit son deck plus facilement que les autres.
+
+### Changement après les premiers chiffres
+
+Sur 81 cartes classées « Munitions et rechargement » dans le profil de test, 45 n'y étaient que pour un petit malus de rechargement. Cette catégorie ne garde donc que les bonus (34 cartes ensuite). « Blocage » garde ses malus : ses cartes à effet déclenché rallongent souvent le temps de recharge, mais intéressent ceux qui jouent autour du blocage.
+
+### Interface
+
+Trois maquettes comparées : cartes en arc, bandeau d'icônes, roue. Les **cartes** ont été retenues, car elles s'enchaînent naturellement avec la pioche et gardent les mêmes touches. Le rappel des touches en bas de l'écran a été retiré, jugé inutile.
+
+### Versions
+
+| Version | Contenu | Essai en jeu |
+|---|---|---|
+| 0.1.0 | Classement des cartes et export de la liste | Profil v.1, 385 cartes classées |
+| 0.2.0 | Filtre et premier menu | Non essayée |
+| 0.2.1 | Munitions : bonus uniquement | Profil v.1 : menu, touches et filtre validés |
+| 0.3.0 | Menu en cartes | Profil v.1, aucune erreur de StatPicker dans le journal |
+| 0.3.1 | Rappel des touches retiré | À essayer |
+
+### Reste à faire avant la 1.0.0
+
+- Souris.
+- Plusieurs choix par manche avec Pick N Cards.
+- PickTimer et bots (profil v.2).
+- Partie en ligne avec un joueur qui n'a pas le mod.
+- Main complétée quand une catégorie est trop petite : testée hors du jeu seulement.
+- Lien du dépôt dans `package/manifest.json`, icône définitive, puis publication.
