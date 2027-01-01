@@ -46,7 +46,7 @@ Un loadout est un build sauvegardé, présenté comme une carte au nom stylisé 
 
 À vérifier avant de coder le reste :
 
-- **Tirage** : le filtre actuel laisse le jeu tirer selon la rareté. Il faut choisir nous-mêmes les cartes de la main, y compris avec PickPhaseImprovements, qui a son propre tirage.
+- **Tirage** (vérifié dans le code, à confirmer en jeu) : choisir nous-mêmes, sans rareté, autant de cartes du loadout que de places dans la main, puis ne laisser passer qu'elles dans le filtre actuel. Une main ne contient jamais deux fois la même carte, donc toutes sortent, avec ou sans PickPhaseImprovements. Une carte présente 3 fois dans le loadout n'apparaît qu'une fois par main.
 - **Réseau** : confirmer que les autres joueurs n'ont pas besoin du mod.
 - **Mesure des stats** : trouver comment lire les valeurs de départ du joueur.
 
