@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Compares the stats of a player to those of a player without cards.</summary>
     internal static class PlayerGains

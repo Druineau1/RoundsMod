@@ -9,7 +9,7 @@ using UnboundLib;
 using UnboundLib.Utils.UI;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     [BepInDependency("com.willis.rounds.unbound", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("pykess.rounds.plugins.moddingutils", BepInDependency.DependencyFlags.HardDependency)]
@@ -19,9 +19,9 @@ namespace StatPicker
     [BepInProcess("Rounds.exe")]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Id = "druineau.rounds.statpicker";
-        public const string Name = "StatPicker";
-        public const string Version = "1.1.1";
+        public const string Id = "druineau.rounds.statloader";
+        public const string Name = "StatLoader";
+        public const string Version = "1.2.7";
 
         internal static ManualLogSource Log { get; private set; }
 
@@ -30,6 +30,8 @@ namespace StatPicker
         internal static ConfigEntry<bool> UseFrench { get; private set; }
 
         internal static ConfigEntry<bool> RandomStats { get; private set; }
+
+        internal static ConfigEntry<bool> Loadouts { get; private set; }
 
         internal static ConfigEntry<int> MinStats { get; private set; }
 
@@ -48,6 +50,8 @@ namespace StatPicker
             MinStats = Config.Bind("Random stats", "Minimum", 3, new ConfigDescription("Fewest stats offered at once, without counting \"All\".", range));
             MaxStats = Config.Bind("Random stats", "Maximum", 6, new ConfigDescription("Most stats offered at once, without counting \"All\".", range));
 
+            Loadouts = Config.Bind("Loadouts", "Enabled", true, "Save your cards as a loadout, and draw from your loadouts in other games.");
+
             dataFolder = Path.Combine(Paths.ConfigPath, Name);
             Directory.CreateDirectory(dataFolder);
             Overrides.Load(Path.Combine(dataFolder, "overrides.txt"));
@@ -63,6 +67,7 @@ namespace StatPicker
             Unbound.AddAllCardsCallback(_ => StartCoroutine(WriteReport()));
             Unbound.RegisterMenu(Name, () => { }, BuildOptions, null, true);
             CardFilter.Register();
+            LoadoutDraws.Init();
             SpecialDraws.Init();
             PickTimerSupport.Init();
             Log.LogInfo($"{Name} {Version} loaded");
@@ -73,6 +78,8 @@ namespace StatPicker
             MenuHandler.CreateText(Name, menu, out _);
             MenuHandler.CreateToggle(FilterEnabled.Value, "Choose a stat before each card", menu, value => FilterEnabled.Value = value, 40);
             MenuHandler.CreateToggle(RandomStats.Value, "Random stats before each card", menu, value => RandomStats.Value = value, 40);
+            MenuHandler.CreateToggle(Loadouts.Value, "Loadouts", menu, value => Loadouts.Value = value, 40);
+            LoadoutOptions.AddTo(menu);
             MenuHandler.CreateToggle(UseFrench.Value, "Menu en français", menu, value => UseFrench.Value = value, 40);
         }
 

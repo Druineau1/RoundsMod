@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Rules of the filtered draw, kept free of game types so they can be tested.</summary>
     public static class DrawLogic
@@ -20,18 +20,50 @@ namespace StatPicker
                 else { others.Add(card); }
             }
 
-            while (pool.Count < handSize && others.Count > 0)
-            {
-                T filler = pickRandom(others);
-                // Never loop forever if the picker returns something unexpected.
-                if (!others.Remove(filler))
-                {
-                    filler = others[0];
-                    others.RemoveAt(0);
-                }
-                pool.Add(filler);
-            }
+            Fill(pool, others, handSize, pickRandom);
             return pool;
+        }
+
+        /// <summary>
+        /// Exactly one hand: the guaranteed card, then matching cards, then others if they run out.
+        /// </summary>
+        /// <param name="pickRandom">Picks one card among the given ones, respecting rarity.</param>
+        public static HashSet<T> Hand<T>(T guaranteed, IEnumerable<T> allowed, Func<T, bool> matches, int handSize, Func<List<T>, T> pickRandom)
+        {
+            var hand = new HashSet<T> { guaranteed };
+            var matching = new List<T>();
+            var others = new List<T>();
+            foreach (T card in allowed)
+            {
+                if (!hand.Contains(card)) { (matches(card) ? matching : others).Add(card); }
+            }
+
+            Fill(hand, matching, handSize, pickRandom);
+            Fill(hand, others, handSize, pickRandom);
+            return hand;
+        }
+
+        private static void Fill<T>(HashSet<T> hand, List<T> cards, int handSize, Func<List<T>, T> pickRandom)
+        {
+            while (hand.Count < handSize && cards.Count > 0)
+            {
+                T card = pickRandom(cards);
+                // Never loop forever if the picker returns something unexpected.
+                if (!cards.Remove(card))
+                {
+                    card = cards[0];
+                    cards.RemoveAt(0);
+                }
+                hand.Add(card);
+            }
+        }
+
+        /// <summary>The cards minus those already taken, one copy at a time.</summary>
+        public static List<T> Without<T>(IEnumerable<T> cards, IEnumerable<T> taken)
+        {
+            var left = new List<T>(cards);
+            foreach (T card in taken) { left.Remove(card); }
+            return left;
         }
 
         /// <summary>

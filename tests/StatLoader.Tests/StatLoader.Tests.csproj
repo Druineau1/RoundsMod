@@ -7,11 +7,12 @@
 
   <ItemGroup>
     <!-- Linked rather than referenced, so tests run without the game's files. -->
-    <Compile Include="..\..\src\StatPicker\StatCategory.cs" />
-    <Compile Include="..\..\src\StatPicker\StatLabels.cs" />
-    <Compile Include="..\..\src\StatPicker\DrawLogic.cs" />
-    <Compile Include="..\..\src\StatPicker\LoadoutName.cs" />
-    <Compile Include="..\..\src\StatPicker\Loadout.cs" />
+    <Compile Include="..\..\src\StatLoader\StatCategory.cs" />
+    <Compile Include="..\..\src\StatLoader\StatLabels.cs" />
+    <Compile Include="..\..\src\StatLoader\DrawLogic.cs" />
+    <Compile Include="..\..\src\StatLoader\LoadoutName.cs" />
+    <Compile Include="..\..\src\StatLoader\Loadout.cs" />
+    <Compile Include="..\..\src\StatLoader\LoadoutDescription.cs" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />

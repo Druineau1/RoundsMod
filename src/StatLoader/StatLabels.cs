@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>
     /// Maps the free-text stat labels shown on cards to categories.

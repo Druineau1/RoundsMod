@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>One entry of the menu, drawn as a small card that lifts when selected.</summary>
     internal class CategoryCard : MonoBehaviour
@@ -48,7 +48,7 @@ namespace StatPicker
         {
             font = textFont;
             color = entry.Color;
-            available = entry.Cards > 0;
+            available = entry.Available;
             fromCenter = index - (total - 1) / 2f;
             spacing = Mathf.Min(MaxSpacing, MaxWidth / Mathf.Max(1, total - 1));
             delay = index * AppearStagger;
@@ -60,7 +60,7 @@ namespace StatPicker
             MenuParts.Picture(transform, CategoryStyle.CardBorder, Vector2.zero, Size).color = color;
             icon = MenuParts.Picture(transform, entry.Icon, new Vector2(0f, 62f), new Vector2(88f, 88f));
             title = MenuParts.Text(transform, entry.Label, new Vector2(0f, -38f), new Vector2(156f, 70f), 30f, font);
-            count = MenuParts.Text(transform, entry.Cards.ToString(), new Vector2(0f, -98f), new Vector2(156f, 36f), 27f, font);
+            count = MenuParts.Text(transform, entry.Detail, new Vector2(0f, -98f), new Vector2(156f, 36f), 27f, font);
 
             gameObject.AddComponent<CanvasGroup>().alpha = available ? 1f : 0.35f;
             Select(false);

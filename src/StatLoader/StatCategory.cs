@@ -1,6 +1,6 @@
 using System;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Stats a card touches, as a bonus or a malus (bonus only for Ammo). A card can have several.</summary>
     [Flags]

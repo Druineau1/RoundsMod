@@ -5,7 +5,7 @@ using HarmonyLib;
 using UnboundLib;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>
     /// Holds the optional PickTimer mod while the menu is open. When its time runs out it picks a

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using UnboundLib.Utils;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Writes the categories of every loaded card, to review them outside the game.</summary>
     internal static class CardReport

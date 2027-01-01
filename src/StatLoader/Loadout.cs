@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>A saved build. A card taken several times is listed several times.</summary>
     public class Loadout
@@ -40,7 +40,7 @@ namespace StatPicker
             var stats = new List<LoadoutStat>();
             var cards = new List<string>();
 
-            foreach (string line in text.Split('\n'))
+            foreach (string line in text.Split(new[] { '\n' }))
             {
                 // The first one, because a card id may contain the separator too.
                 int separator = line.IndexOf('=');
@@ -54,7 +54,7 @@ namespace StatPicker
                     case NameKey: name = value; break;
                     case CardKey: cards.Add(value); break;
                     case StatsKey:
-                        foreach (string entry in value.Split(','))
+                        foreach (string entry in value.Split(new[] { ',' }))
                         {
                             if (Enum.TryParse(entry.Trim(), out LoadoutStat stat) && Enum.IsDefined(typeof(LoadoutStat), stat)) { stats.Add(stat); }
                         }

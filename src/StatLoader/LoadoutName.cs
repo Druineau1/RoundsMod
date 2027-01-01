@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Stats that can name a loadout. On a tie, the first one wins.</summary>
     public enum LoadoutStat

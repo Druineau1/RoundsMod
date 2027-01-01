@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Helpers to build the menu, in pixels of a 1920 x 1080 screen measured from its center.</summary>
     internal static class MenuParts

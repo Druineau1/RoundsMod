@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 
-namespace StatPicker.Tests
+namespace StatLoader.Tests
 {
     public class LoadoutTests
     {
@@ -67,6 +67,23 @@ namespace StatPicker.Tests
             for (int i = 0; i < alreadySaved; i++) { taken.Add(LoadoutName.Unique("Drax", taken.Contains)); }
 
             Assert.Equal(expected, LoadoutName.Unique("Drax", taken.Contains));
+        }
+
+        [Fact]
+        public void Description_lists_the_stats_in_both_languages()
+        {
+            var stats = new[] { LoadoutStat.Health, LoadoutStat.LifeSteal, LoadoutStat.Block };
+
+            Assert.Equal("Lots of health, life steal and frequent blocks.", LoadoutDescription.Of(stats, false));
+            Assert.Equal("Beaucoup de PV, du vol de vie et un blocage plus fréquent.", LoadoutDescription.Of(stats, true));
+            Assert.Equal("Beaucoup de PV.", LoadoutDescription.Of(stats.Take(1).ToList(), true));
+        }
+
+        [Fact]
+        public void Every_loadout_has_a_description()
+        {
+            Assert.All(All, stat => Assert.NotEmpty(LoadoutDescription.Of(new[] { stat }, true)));
+            Assert.NotEmpty(LoadoutDescription.Of(new LoadoutStat[0], false));
         }
 
         [Fact]

@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>
     /// Detects draws with their own rules ("pick a rare card"), which cards of other mods create

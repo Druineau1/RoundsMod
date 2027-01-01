@@ -1,6 +1,6 @@
 {
-    "name": "StatPicker",
-    "version_number": "1.1.1",
+    "name": "StatLoader",
+    "version_number": "1.2.7",
     "website_url": "https://github.com/Druineau1/RoundsMod",
     "description": "Choose which stat you want before each card draw. Works with modded cards and Pick N Cards.",
     "dependencies": [
