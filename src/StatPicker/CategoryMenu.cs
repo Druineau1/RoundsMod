@@ -16,9 +16,11 @@ namespace StatPicker
         private const float StickThreshold = 0.7f;
 
         private static readonly Dictionary<int, StatCategory> LastChoices = new Dictionary<int, StatCategory>();
+        private static readonly System.Random Random = new System.Random();
         private static CategoryMenu current;
 
         private readonly List<CategoryCard> cards = new List<CategoryCard>();
+        private StatCategory[] shown;
         private CanvasGroup group;
         private bool[] available;
         private CardChoice choice;
@@ -50,12 +52,25 @@ namespace StatPicker
             pickerId = cardChoice.pickrID;
 
             List<StatCategory> categories = allowed.Select(CardClassifier.Classify).ToList();
-            int[] counts = CategoryStyle.Order.Select(e => e == StatCategory.None ? allowed.Count : categories.Count(c => (c & e) != 0)).ToArray();
+            int CountOf(StatCategory entry) => entry == StatCategory.None ? allowed.Count : categories.Count(c => (c & entry) != 0);
+
+            shown = CategoryStyle.Order;
+            if (Plugin.RandomStats.Value)
+            {
+                List<StatCategory> filled = shown.Where(e => e != StatCategory.None && CountOf(e) > 0).ToList();
+                List<StatCategory> offer = DrawLogic.Offer(filled, Plugin.MinStats.Value, Plugin.MaxStats.Value, Random);
+                Plugin.Log.LogInfo($"Stats offered to player {player.playerID}: {string.Join(", ", offer.Select(c => c.ToString()).ToArray())}");
+                // "All" is always there, for a normal draw.
+                shown = shown.Where(e => e == StatCategory.None || offer.Contains(e)).ToArray();
+            }
+
+            int[] counts = shown.Select(CountOf).ToArray();
             available = counts.Select(c => c > 0).ToArray();
 
             LastChoices.TryGetValue(player.playerID, out StatCategory last);
-            selected = System.Array.IndexOf(CategoryStyle.Order, last);
-            if (!available[selected]) { selected = 0; }
+            selected = System.Array.IndexOf(shown, last);
+            // The last choice may not be offered this time.
+            if (selected < 0 || !available[selected]) { selected = 0; }
 
             CategoryStyle.Load();
             group = gameObject.AddComponent<CanvasGroup>();
@@ -75,9 +90,9 @@ namespace StatPicker
             // Cards change their drawing order, so they get a parent of their own.
             var hand = new GameObject("Cards").AddComponent<RectTransform>();
             MenuParts.Place(hand, transform, Vector2.zero, Vector2.zero);
-            for (int i = 0; i < CategoryStyle.Order.Length; i++)
+            for (int i = 0; i < shown.Length; i++)
             {
-                cards.Add(CategoryCard.Create(hand, i, CategoryStyle.Order.Length, Texts.Of(CategoryStyle.Order[i]), counts[i], font));
+                cards.Add(CategoryCard.Create(hand, i, shown.Length, shown[i], counts[i], font));
             }
 
             lastDirection = ReadDirection();
@@ -135,8 +150,8 @@ namespace StatPicker
 
         private void Confirm()
         {
-            LastChoices[player.playerID] = CategoryStyle.Order[selected];
-            Close(CategoryStyle.Order[selected]);
+            LastChoices[player.playerID] = shown[selected];
+            Close(shown[selected]);
         }
 
         private void Close(StatCategory result)

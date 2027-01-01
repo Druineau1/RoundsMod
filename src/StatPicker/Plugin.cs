@@ -21,13 +21,19 @@ namespace StatPicker
     {
         public const string Id = "druineau.rounds.statpicker";
         public const string Name = "StatPicker";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.1";
 
         internal static ManualLogSource Log { get; private set; }
 
         internal static ConfigEntry<bool> FilterEnabled { get; private set; }
 
         internal static ConfigEntry<bool> UseFrench { get; private set; }
+
+        internal static ConfigEntry<bool> RandomStats { get; private set; }
+
+        internal static ConfigEntry<int> MinStats { get; private set; }
+
+        internal static ConfigEntry<int> MaxStats { get; private set; }
 
         private string dataFolder;
 
@@ -36,6 +42,11 @@ namespace StatPicker
             Log = Logger;
             FilterEnabled = Config.Bind("General", "Enabled", true, "Ask for a stat category before each card draw.");
             UseFrench = Config.Bind("General", "French", false, "Show the category menu in French.");
+
+            RandomStats = Config.Bind("Random stats", "Enabled", true, "Offer only some of the stats, drawn at random before each card.");
+            var range = new AcceptableValueRange<int>(1, CategoryStyle.Order.Length - 1);
+            MinStats = Config.Bind("Random stats", "Minimum", 3, new ConfigDescription("Fewest stats offered at once, without counting \"All\".", range));
+            MaxStats = Config.Bind("Random stats", "Maximum", 6, new ConfigDescription("Most stats offered at once, without counting \"All\".", range));
 
             dataFolder = Path.Combine(Paths.ConfigPath, Name);
             Directory.CreateDirectory(dataFolder);
@@ -60,6 +71,7 @@ namespace StatPicker
         {
             MenuHandler.CreateText(Name, menu, out _);
             MenuHandler.CreateToggle(FilterEnabled.Value, "Choose a stat before each card", menu, value => FilterEnabled.Value = value, 40);
+            MenuHandler.CreateToggle(RandomStats.Value, "Random stats before each card", menu, value => RandomStats.Value = value, 40);
             MenuHandler.CreateToggle(UseFrench.Value, "Menu en français", menu, value => UseFrench.Value = value, 40);
         }
 

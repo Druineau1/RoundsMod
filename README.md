@@ -8,7 +8,7 @@
 
 Tu veux taper plus fort, mais le jeu ne te propose que du saut et du rechargement ? StatPicker ajoute une petite question avant chaque pioche :
 
-1. **Le jeu te demande quelle stat tu veux.** Par exemple, « Dégâts ».
+1. **Le jeu te demande quelle stat tu veux.** Par exemple, « Dégâts ». À chaque pioche, seules 3 à 6 stats sont proposées, tirées au hasard.
 2. **Tu choisis**, avec les mêmes touches que pour les cartes.
 3. **Toutes les cartes proposées touchent à cette stat.** À toi de prendre la meilleure.
 
@@ -32,6 +32,8 @@ Ces cas devraient marcher, mais n'ont pas été confirmés en partie : le jeu en
 StatPicker n'est pas encore sur Thunderstore. En attendant, [compile-le](#pour-les-développeurs), puis importe le zip dans Thunderstore Mod Manager avec **Settings > Import local mod**.
 
 Le menu est en anglais par défaut. Pour le passer en français : options des mods, puis **StatPicker**.
+
+Dans ces mêmes options, tu peux désactiver le tirage au hasard pour retrouver toutes les stats à chaque fois. Le nombre de stats proposées se règle dans `BepInEx/config/druineau.rounds.statpicker.cfg` (`Minimum` et `Maximum`).
 
 ## Une carte est mal classée ?
 

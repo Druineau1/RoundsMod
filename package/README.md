@@ -6,7 +6,7 @@
 
 ## How it works
 
-1. **Before each draw, the game asks which stat you want.** Damage, for example.
+1. **Before each draw, the game asks which stat you want.** Damage, for example. Each draw offers only 3 to 6 stats, drawn at random.
 2. **You choose**, with the same controls as the cards.
 3. **Every card you are offered affects that stat.** Take the best one.
 
@@ -27,7 +27,7 @@ These should work, but nobody has confirmed them in a real game: online games wh
 
 ## Options
 
-In the mod options menu: turn StatPicker off, or show it in French.
+In the mod options menu: turn StatPicker off, turn off the random stats to always see them all, or show the menu in French. To change how many stats are offered, edit `Minimum` and `Maximum` in `BepInEx/config/druineau.rounds.statpicker.cfg`.
 
 ## Wrong category?
 

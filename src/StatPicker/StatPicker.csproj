@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <!-- Keep in sync with Plugin.Version and package/manifest.json. -->
-    <Version>1.0.0</Version>
+    <Version>1.1.1</Version>
     <DebugType>none</DebugType>
     <!-- Override with -p:GameDir=... or -p:ProfileDir=... on another machine. -->
     <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\ROUNDS</GameDir>

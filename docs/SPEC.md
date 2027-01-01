@@ -9,6 +9,7 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 | Appartenance | Une carte est dans une catégorie dès qu'elle touche à la stat, en bonus ou en malus | Choix du joueur |
 | Exception | « Munitions et rechargement » : bonus uniquement | 45 cartes sur 81 n'y étaient que pour un petit malus de rechargement (profil v.1) |
 | Catégories | Dégâts, PV et survie, Cadence, Munitions et rechargement, Projectiles, Blocage, Mobilité, Effets spéciaux, plus « Toutes » | Choix rapide, catégories assez fournies |
+| Stats proposées | 3 à 6 au hasard parmi celles qui ont des cartes, plus « Toutes » ; nouveau tirage à chaque pioche ; réglable et désactivable | Varier les pioches |
 | Effets spéciaux | Cartes sans aucune stat reconnue | Elles restent accessibles |
 | Détection | Valeurs réelles de la carte + lignes de stats affichées ; la description est ignorée | La description provoque trop d'erreurs |
 | Erreurs de classement | Fichier de corrections, prioritaire sur la détection | Corriger sans recompiler |

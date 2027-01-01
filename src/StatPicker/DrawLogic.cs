@@ -34,6 +34,18 @@ namespace StatPicker
             return pool;
         }
 
+        /// <summary>
+        /// Random selection of min to max entries, each number being equally likely, in their original order.
+        /// Everything is returned when there are not enough entries.
+        /// </summary>
+        public static List<T> Offer<T>(IEnumerable<T> entries, int min, int max, Random random)
+        {
+            var offer = new List<T>(entries);
+            int size = random.Next(min, Math.Max(min, max) + 1);
+            while (offer.Count > size) { offer.RemoveAt(random.Next(offer.Count)); }
+            return offer;
+        }
+
         /// <summary>Next enabled entry in a direction, or the current one if there is none.</summary>
         public static int Move(int current, int direction, IReadOnlyList<bool> enabled)
         {

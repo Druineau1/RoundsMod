@@ -33,16 +33,17 @@ namespace StatPicker
 
         public RectTransform Rect { get; private set; }
 
-        public static CategoryCard Create(Transform parent, int index, int total, string name, int cards, TMP_FontAsset font)
+        public static CategoryCard Create(Transform parent, int index, int total, StatCategory category, int cards, TMP_FontAsset font)
         {
-            CategoryCard card = new GameObject(name).AddComponent<CategoryCard>();
-            card.Build(parent, index, total, name, cards, font);
+            CategoryCard card = new GameObject(category.ToString()).AddComponent<CategoryCard>();
+            card.Build(parent, index, total, category, cards, font);
             return card;
         }
 
-        private void Build(Transform parent, int index, int total, string label, int cards, TMP_FontAsset font)
+        private void Build(Transform parent, int index, int total, StatCategory category, int cards, TMP_FontAsset font)
         {
-            color = CategoryStyle.Colors[index];
+            int style = System.Array.IndexOf(CategoryStyle.Order, category);
+            color = CategoryStyle.Colors[style];
             available = cards > 0;
             fromCenter = index - (total - 1) / 2f;
             delay = index * AppearStagger;
@@ -52,8 +53,8 @@ namespace StatPicker
             MenuParts.Place(Rect, parent, RestPosition() + Vector2.down * AppearOffset, Size);
 
             MenuParts.Picture(transform, CategoryStyle.CardBorder, Vector2.zero, Size).color = color;
-            icon = MenuParts.Picture(transform, CategoryStyle.Icons[index], new Vector2(0f, 62f), new Vector2(88f, 88f));
-            title = MenuParts.Text(transform, label, new Vector2(0f, -38f), new Vector2(156f, 70f), 30f, font);
+            icon = MenuParts.Picture(transform, CategoryStyle.Icons[style], new Vector2(0f, 62f), new Vector2(88f, 88f));
+            title = MenuParts.Text(transform, Texts.Of(category), new Vector2(0f, -38f), new Vector2(156f, 70f), 30f, font);
             count = MenuParts.Text(transform, cards.ToString(), new Vector2(0f, -98f), new Vector2(156f, 36f), 27f, font);
 
             gameObject.AddComponent<CanvasGroup>().alpha = available ? 1f : 0.35f;
