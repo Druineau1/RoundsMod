@@ -16,7 +16,7 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 | Rareté | Probabilités du jeu conservées dans la catégorie | Équilibre |
 | Moment | Avant chaque carte, curseur sur la dernière catégorie | S'adapter à chaque pioche |
 | Pioches spéciales d'autres mods | Ni menu, ni filtre | Ne pas casser l'effet de ces cartes |
-| Menu | Rangée de boutons : gauche/droite, saut pour valider, ou souris | Mêmes touches que les cartes, manette comprise |
+| Menu | Petites cartes en arc, une couleur et une icône par catégorie : gauche/droite, saut pour valider, ou souris | Mêmes touches que les cartes, manette comprise |
 | Temps | Illimité ; le chrono de PickTimer démarre après le choix | Laisser réfléchir le joueur |
 | Multijoueur | Mod local, facultatif pour chacun | Aucun message réseau requis chez les autres |
 | Langue | Anglais par défaut, français en option | Publication prévue |
@@ -31,6 +31,7 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 - **PickPhaseImprovements** : remplace `ReplaceCards` et tire toute la main d'un coup. Si le tirage est trop petit, il pose des cartes vides : c'est là qu'il faut compléter. Un même `StartPick` peut enchaîner plusieurs choix (`picks` > 1). Les pioches spéciales passent par `ActiveCondition` et `ActiveLimitedDraw`.
 - **PickTimer** : démarre sur le hook `PlayerPickStart`. À la fin du chrono, il prend une carte au hasard et plante si aucune carte n'est affichée.
 - **UnboundLib** : `Unbound.RegisterClientSideMod` exclut le mod de la comparaison entre joueurs.
+- **Images du menu** : dessinées dans [sprites.html](../assets/sprites.html), à exporter en PNG transparent de 1152 × 668 vers `src/StatPicker/sprites.png` (capture d'un navigateur sans interface).
 - **Libellés** : non normalisés entre mods (« damage », « dmg », « atkspd »…), d'où [StatLabels.cs](../src/StatPicker/StatLabels.cs).
 - **Limite connue** : une carte qui ne modifie ses stats que dans son code, sans les afficher, n'est pas détectable. Utiliser le fichier de corrections.
 
@@ -39,6 +40,6 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 - [x] **1. Mod minimal.** Fini quand le journal BepInEx affiche « StatPicker … loaded » sans erreur.
 - [x] **2. Classement.** Fini quand `cards.tsv` est généré et relu.
 - [ ] **3. Filtre.** Fini quand une catégorie ne donne que ses cartes, et qu'une main trop grande est complétée. *Filtre validé en jeu (0.2.1, v.1) ; complément testé hors du jeu seulement.*
-- [ ] **4. Menu et PickTimer.** Fini quand le menu marche au clavier, à la manette et à la souris, et que le chrono démarre après le choix. *Menu validé au clavier/manette (0.2.1, v.1) ; restent la souris, PickTimer et plusieurs choix par manche.*
+- [ ] **4. Menu et PickTimer.** Fini quand le menu marche au clavier, à la manette et à la souris, et que le chrono démarre après le choix. *Touches validées (0.2.1, v.1), menu en cartes affiché sans erreur (0.3.0, v.1) ; restent la souris, PickTimer et plusieurs choix par manche.*
 - [ ] **5. Tests en jeu.** Profil minimal, v.1, v.2, puis en ligne avec un joueur sans le mod.
 - [ ] **6. Paquet.** Zip importé dans le manager ; publication seulement après accord.
