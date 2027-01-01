@@ -1,20 +1,30 @@
 # StatPicker
 
-Choose which stat you want before each card draw: damage, health, attack speed, ammo, bullets, block, mobility or special effects. The cards you are offered then all affect that stat, as a bonus or a malus (ammo and reload: bonus only).
+**In ROUNDS, you pick your cards. With StatPicker, you also pick what you are looking for.**
 
-- Works with cards from other mods.
-- Works with Pick N Cards: you choose again before every card.
-- If a category has too few cards, the hand is completed with other cards.
-- Client side: other players do not need it.
+![The StatPicker menu: nine cards, one per type of stat](https://raw.githubusercontent.com/Druineau1/RoundsMod/main/docs/images/menu-en.png)
 
-## Controls
+## How it works
 
-Left and right to move, jump to confirm, like the cards. The mouse works too.
+1. **Before each draw, the game asks which stat you want.** Damage, for example.
+2. **You choose**, with the same controls as the cards.
+3. **Every card you are offered affects that stat.** Take the best one.
+
+Want to keep the surprise? Choose "All" for a normal draw.
+
+## Good to know
+
+- **Works with cards from other mods.** They are sorted automatically.
+- **Made for Pick N Cards.** If you pick several cards, you choose a stat before each one.
+- **A card can be in several categories.** *Glass Cannon* doubles your damage but cuts your health, so it is in both. Read the card before you take it!
+- **"Ammo" only shows improvements**, because many cards slow your reload a little for an unrelated effect.
+- **Not enough cards in a category?** The hand is completed with other cards.
+- **Your friends do not need it.** It only changes your own draw.
 
 ## Options
 
-In the mod options menu: turn the filter off, or show the menu in French.
+In the mod options menu: turn StatPicker off, or show it in French.
 
 ## Wrong category?
 
-`BepInEx/config/StatPicker/cards.tsv` lists the categories of every card. To correct one, edit `overrides.txt` in the same folder and restart the game.
+In `BepInEx/config/StatPicker`, `cards.tsv` lists the categories of every card. To correct one, edit `overrides.txt` and restart the game.

@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Source of docs/images/menu-*.png. Open with #fr or #en, 1280 x 470. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=block">
+<style>
+body{margin:0;width:1280px;height:470px;overflow:hidden;background:#1d1a2b;color:#f4f1ea;font-family:'Lilita One',sans-serif;text-align:center}
+h1{margin:0;padding-top:44px;font-size:48px;font-weight:400}
+main{display:flex;justify-content:center;gap:10px;margin-top:66px}
+div{width:120px;height:180px;box-sizing:border-box;padding:20px 4px 12px;border:3px solid;border-radius:12px;background:#211d31;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+b{height:40px;display:flex;align-items:center;font-size:19px;line-height:1.05;font-weight:400;color:#f4f1ea}
+i{font-style:normal;font-size:18px;color:#f4f1ea}
+.on{color:#17141f!important}.on b,.on i{color:#17141f}
+</style></head><body><h1></h1><main></main><script>
+const fr=location.hash!=='#en';
+document.querySelector('h1').textContent=fr?'Quelle stat veux-tu ?':'Which stat do you want?';
+const names=fr?['Toutes','Dégâts','PV et survie','Cadence','Munitions','Projectiles','Blocage','Mobilité','Effets spéciaux']:['All','Damage','Health','Attack speed','Ammo','Bullets','Block','Mobility','Special effects'];
+const counts=[385,144,113,56,34,113,49,64,61];
+const colors=['#f4f1ea','#ff6b5e','#4fd88a','#ffb02e','#f0dc52','#5cbcff','#98a2ff','#3fd9cb','#e08dff'];
+const paths=['M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z','M12 2v5 M12 17v5 M2 12h5 M17 12h5 M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10','M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z','M13 2L5 13h6l-1 9l9-12h-6z','M5 21V10c0-3 1-5 2-7c1 2 2 4 2 7v11z M15 21V10c0-3 1-5 2-7c1 2 2 4 2 7v11z','M16 8a4 4 0 1 0 .01 0 M2 9h7 M4 13h5 M6 17h6','M12 2l8 3v6c0 5-3 9-8 11c-5-2-8-6-8-11V5z','M4 5l7 7l-7 7 M12 5l7 7l-7 7','M12 2l2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z'];
+document.querySelector('main').innerHTML=names.map((n,i)=>{const on=i===1,d=i-4;return `<div class="${on?'on':''}" style="border-color:${colors[i]};${on?`background:${colors[i]};`:''}transform:translateY(${d*d*5-(on?34:0)}px) rotate(${on?0:d*2.5}deg) scale(${on?1.16:1})"><svg viewBox="0 0 24 24" width="54" height="54" fill="none" stroke="${on?'#17141f':colors[i]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[i]}"/></svg><b>${n}</b><i>${counts[i]}</i></div>`}).join('');
+</script></body></html>

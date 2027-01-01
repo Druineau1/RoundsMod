@@ -1,12 +1,39 @@
 # StatPicker
 
-Mod QoL pour [ROUNDS](https://store.steampowered.com/app/1557740/ROUNDS/) : avant chaque carte, le joueur choisit la stat qu'il veut, et la pioche ne propose que des cartes qui touchent à cette stat. Il fonctionne avec les cartes des autres mods et avec Pick N Cards.
+**Dans ROUNDS, tu choisis tes cartes. Avec StatPicker, tu choisis aussi ce que tu cherches.**
 
-- [docs/SPEC.md](docs/SPEC.md) : règles du mod, contraintes techniques, avancement.
-- [docs/JOURNAL.md](docs/JOURNAL.md) : comment le projet en est arrivé là, et pourquoi.
-- [package/README.md](package/README.md) : présentation pour les joueurs (en anglais).
+![Le menu de StatPicker : neuf cartes, une par type de stat](docs/images/menu-fr.png)
 
-## Compiler
+## Le principe
+
+Tu veux taper plus fort, mais le jeu ne te propose que du saut et du rechargement ? StatPicker ajoute une petite question avant chaque pioche :
+
+1. **Le jeu te demande quelle stat tu veux.** Par exemple, « Dégâts ».
+2. **Tu choisis**, avec les mêmes touches que pour les cartes.
+3. **Toutes les cartes proposées touchent à cette stat.** À toi de prendre la meilleure.
+
+Envie de garder la surprise ? Choisis « Toutes », et la pioche redevient normale.
+
+## Bon à savoir
+
+- **Il marche avec les cartes des autres mods.** Elles sont classées automatiquement.
+- **Il est prévu pour Pick N Cards.** Si tu prends plusieurs cartes, tu choisis une stat avant chacune.
+- **Une carte peut être dans plusieurs catégories.** *Glass Cannon* double tes dégâts mais réduit tes PV : elle est donc dans « Dégâts » et dans « PV et survie ». Lis bien la carte avant de la prendre !
+- **« Munitions » ne montre que des améliorations**, car beaucoup de cartes ralentissent un peu le rechargement sans rapport avec leur effet.
+- **Pas assez de cartes dans une catégorie ?** La main est complétée avec d'autres cartes.
+- **Tes amis n'ont pas besoin de l'installer.** Il ne change que ta pioche.
+
+## Installer
+
+StatPicker n'est pas encore sur Thunderstore. En attendant, [compile-le](#pour-les-développeurs), puis importe le zip dans Thunderstore Mod Manager avec **Settings > Import local mod**.
+
+Le menu est en anglais par défaut. Pour le passer en français : options des mods, puis **StatPicker**.
+
+## Une carte est mal classée ?
+
+Ouvre le dossier `BepInEx/config/StatPicker` de ton profil : `cards.tsv` liste les catégories de chaque carte, et `overrides.txt` te permet de les corriger. Relance ensuite le jeu.
+
+## Pour les développeurs
 
 Il faut le SDK .NET 8, le jeu, et un profil Thunderstore Mod Manager contenant UnboundLib et ModdingUtils.
 
@@ -15,8 +42,7 @@ dotnet build src/StatPicker -c Release
 dotnet test tests/StatPicker.Tests
 ```
 
-La version Release crée `dist/StatPicker-<version>.zip`, à importer dans le manager avec **Settings > Import local mod**.
+La première commande crée le zip dans `dist/`. Si le jeu ou le profil ne sont pas aux emplacements par défaut, ajoute `-p:GameDir="..."` et `-p:ProfileDir="..."`.
 
-Si le jeu ou le profil ne sont pas aux emplacements par défaut, ajouter `-p:GameDir="..."` et `-p:ProfileDir="..."`.
-
-Pour changer de version, modifier `Plugin.cs`, `StatPicker.csproj` et `package/manifest.json` ensemble.
+- [Règles du mod et contraintes techniques](docs/SPEC.md)
+- [Journal du projet](docs/JOURNAL.md)

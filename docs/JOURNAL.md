@@ -47,13 +47,16 @@ Trois maquettes comparées : cartes en arc, bandeau d'icônes, roue. Les **carte
 | 0.2.0 | Filtre et premier menu | Non essayée |
 | 0.2.1 | Munitions : bonus uniquement | Profil v.1 : menu, touches et filtre validés |
 | 0.3.0 | Menu en cartes | Profil v.1, aucune erreur de StatPicker dans le journal |
-| 0.3.1 | Rappel des touches retiré | À essayer |
+| 0.3.1 | Rappel des touches retiré | Profil v.1 : plusieurs choix par manche avec Pick N Cards validés |
+
+### Blocage du profil v.2
+
+Ce profil (157 mods) se fige pendant le chargement, avant le menu principal. Il se fige aussi avec StatPicker désactivé : le mod n'est pas en cause. Piste non confirmée : SandboxImprovements, qui prépare un aperçu de chaque carte.
 
 ### Reste à faire avant la 1.0.0
 
 - Souris.
-- Plusieurs choix par manche avec Pick N Cards.
-- PickTimer et bots (profil v.2).
+- PickTimer et bots, dans un petit profil dédié.
 - Partie en ligne avec un joueur qui n'a pas le mod.
 - Main complétée quand une catégorie est trop petite : testée hors du jeu seulement.
 - Lien du dépôt dans `package/manifest.json`, icône définitive, puis publication.
