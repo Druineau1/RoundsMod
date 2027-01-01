@@ -23,6 +23,33 @@ Mod QoL pour ROUNDS. Avant chaque carte, le joueur choisit une catégorie de sta
 | Langue | Anglais par défaut, français en option | Publication prévue |
 | Diffusion | Import local, puis Thunderstore une fois stable | Trouver les conflits avant les autres |
 
+## Loadout (prévu pour la 1.2.0)
+
+Un loadout est un build sauvegardé, présenté comme une carte au nom stylisé et réutilisable dans une autre partie.
+
+| Sujet | Décision | Pourquoi |
+|---|---|---|
+| Contenu | Toutes les cartes du joueur au moment de la sauvegarde ; une carte prise 3 fois compte 3 fois | Retrouver le build exact |
+| Sauvegarde | Entrée « Sauvegarder » dans le menu de pioche, sans consommer la pioche ; une carte prise à la toute dernière pioche ne peut donc pas être sauvegardée | Choix du joueur |
+| Utilisation | À chaque pioche, une stat ou n'importe quel loadout ; on peut en changer à chaque fois | S'adapter à chaque pioche |
+| Effet | Main tirée des cartes restantes du loadout, le joueur en prend une | Pas plus de cartes que les autres |
+| Cartes restantes | Chaque loadout a son propre compte, remis au complet à chaque partie ; seule une carte prise dans le loadout est décomptée | Alterner entre loadouts et stats |
+| Rareté | Ignorée : même chance pour chaque carte restante, et toutes affichées si elles tiennent dans la main | Le but est de récupérer les cartes du loadout |
+| Main trop courte | Compléter avec des cartes normales, tirées selon les probabilités du jeu | Jamais de carte vide |
+| Carte indisponible | Mod absent, carte désactivée ou interdite : ignorée pour la partie, gardée dans le loadout | Ne pas abîmer la sauvegarde |
+| Nom | Un mot fusionné, une syllabe courte par stat du top 3, dans l'ordre (ex. « Dravoxum ») ; numéro ajouté si le nom existe déjà | Court, stylisé, sans traduction |
+| Top 3 | Plus fortes hausses par rapport à un joueur sans carte ; barème pour les stats qui partent de 0 | Comparer des stats différentes |
+| Affichage | « Loadout » et « Sauvegarder » toujours proposés en plus des stats tirées au hasard ; grisés sans loadout ou sans carte | Toujours accessibles |
+| Choix du loadout | Une deuxième main, dernier utilisé en premier, avec des pages | Nombre illimité |
+| Suppression | Dans les options du mod, avec confirmation | Pas d'erreur pendant une pioche |
+| En ligne | Autorisé, désactivable par chacun, avantage signalé dans le README | Le mod reste local et facultatif |
+
+À vérifier avant de coder le reste :
+
+- **Tirage** : le filtre actuel laisse le jeu tirer selon la rareté. Il faut choisir nous-mêmes les cartes de la main, y compris avec PickPhaseImprovements, qui a son propre tirage.
+- **Réseau** : confirmer que les autres joueurs n'ont pas besoin du mod.
+- **Mesure des stats** : trouver comment lire les valeurs de départ du joueur.
+
 ## Contraintes techniques
 
 - **Jeu** : Unity 2018.4.34, BepInEx 5, Harmony.
