@@ -15,7 +15,7 @@ namespace StatPicker
                 case StatCategory.Damage: return French ? "Dégâts" : "Damage";
                 case StatCategory.Survival: return French ? "PV et survie" : "Health";
                 case StatCategory.FireRate: return French ? "Cadence" : "Attack speed";
-                case StatCategory.Ammo: return French ? "Munitions et recharge" : "Ammo and reload";
+                case StatCategory.Ammo: return French ? "Munitions" : "Ammo";
                 case StatCategory.Projectiles: return French ? "Projectiles" : "Bullets";
                 case StatCategory.Block: return French ? "Blocage" : "Block";
                 case StatCategory.Mobility: return French ? "Mobilité" : "Mobility";

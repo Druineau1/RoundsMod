@@ -21,7 +21,7 @@ namespace StatPicker
     {
         public const string Id = "druineau.rounds.statpicker";
         public const string Name = "StatPicker";
-        public const string Version = "0.2.1";
+        public const string Version = "0.3.1";
 
         internal static ManualLogSource Log { get; private set; }
 

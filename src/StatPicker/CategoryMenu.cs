@@ -7,23 +7,10 @@ using UnityEngine.UI;
 
 namespace StatPicker
 {
-    /// <summary>Row of categories, used with the same controls as the cards, or with the mouse.</summary>
+    /// <summary>Hand of category cards, used with the same controls as the cards, or with the mouse.</summary>
     internal class CategoryMenu : MonoBehaviour
     {
-        // None stands for "All".
-        private static readonly StatCategory[] Entries =
-        {
-            StatCategory.None, StatCategory.Damage, StatCategory.Survival, StatCategory.FireRate, StatCategory.Ammo,
-            StatCategory.Projectiles, StatCategory.Block, StatCategory.Mobility, StatCategory.Special
-        };
-
-        private static readonly Color Idle = new Color(0.16f, 0.17f, 0.22f, 0.96f);
-        private static readonly Color Selected = new Color(1f, 0.69f, 0.18f, 1f);
-        private static readonly Color Empty = new Color(0.12f, 0.12f, 0.14f, 0.7f);
-
-        private const float ButtonWidth = 194f;
-        private const float ButtonHeight = 130f;
-        private const float Gap = 12f;
+        private const float FadeTime = 0.15f;
 
         // Same threshold as the game's card selection.
         private const float StickThreshold = 0.7f;
@@ -31,8 +18,8 @@ namespace StatPicker
         private static readonly Dictionary<int, StatCategory> LastChoices = new Dictionary<int, StatCategory>();
         private static CategoryMenu current;
 
-        private readonly List<Image> buttons = new List<Image>();
-        private readonly List<TextMeshProUGUI> labels = new List<TextMeshProUGUI>();
+        private readonly List<CategoryCard> cards = new List<CategoryCard>();
+        private CanvasGroup group;
         private bool[] available;
         private CardChoice choice;
         private Player player;
@@ -63,13 +50,15 @@ namespace StatPicker
             pickerId = cardChoice.pickrID;
 
             List<StatCategory> categories = allowed.Select(CardClassifier.Classify).ToList();
-            int[] counts = Entries.Select(e => e == StatCategory.None ? allowed.Count : categories.Count(c => (c & e) != 0)).ToArray();
+            int[] counts = CategoryStyle.Order.Select(e => e == StatCategory.None ? allowed.Count : categories.Count(c => (c & e) != 0)).ToArray();
             available = counts.Select(c => c > 0).ToArray();
 
             LastChoices.TryGetValue(player.playerID, out StatCategory last);
-            selected = System.Array.IndexOf(Entries, last);
+            selected = System.Array.IndexOf(CategoryStyle.Order, last);
             if (!available[selected]) { selected = 0; }
 
+            CategoryStyle.Load();
+            group = gameObject.AddComponent<CanvasGroup>();
             Canvas canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 50;
@@ -77,15 +66,18 @@ namespace StatPicker
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
 
-            AddText(transform, Texts.Title, new Vector2(0f, 130f), new Vector2(1200f, 80f), 52f);
+            Image shade = MenuParts.Picture(transform, null, Vector2.zero, new Vector2(4000f, 4000f));
+            shade.color = new Color(0.07f, 0.063f, 0.11f, 0.55f);
 
-            float firstX = -(Entries.Length - 1) * (ButtonWidth + Gap) / 2f;
-            for (int i = 0; i < Entries.Length; i++)
+            TMP_FontAsset font = CardFont(allowed);
+            MenuParts.Text(transform, Texts.Title, new Vector2(0f, 350f), new Vector2(1400f, 100f), 72f, font);
+
+            // Cards change their drawing order, so they get a parent of their own.
+            var hand = new GameObject("Cards").AddComponent<RectTransform>();
+            MenuParts.Place(hand, transform, Vector2.zero, Vector2.zero);
+            for (int i = 0; i < CategoryStyle.Order.Length; i++)
             {
-                Image button = new GameObject(Entries[i].ToString()).AddComponent<Image>();
-                Place(button.rectTransform, transform, new Vector2(firstX + i * (ButtonWidth + Gap), 0f), new Vector2(ButtonWidth, ButtonHeight));
-                buttons.Add(button);
-                labels.Add(AddText(button.transform, $"{Texts.Of(Entries[i])}\n({counts[i]})", Vector2.zero, new Vector2(ButtonWidth - 16f, ButtonHeight - 16f), 30f));
+                cards.Add(CategoryCard.Create(hand, i, CategoryStyle.Order.Length, Texts.Of(CategoryStyle.Order[i]), counts[i], font));
             }
 
             lastDirection = ReadDirection();
@@ -98,7 +90,12 @@ namespace StatPicker
 
         private void Update()
         {
-            if (!IsOpen) { return; }
+            if (!IsOpen)
+            {
+                group.alpha -= Time.unscaledDeltaTime / FadeTime;
+                if (group.alpha <= 0f) { Destroy(gameObject); }
+                return;
+            }
 
             // The game can end, or the player leave, while the menu is open.
             if (!choice || !player || !choice.IsPicking || choice.pickrID != pickerId)
@@ -120,7 +117,7 @@ namespace StatPicker
             if (clicked || Input.mousePosition != lastMouse)
             {
                 lastMouse = Input.mousePosition;
-                int hovered = buttons.FindIndex(b => RectTransformUtility.RectangleContainsScreenPoint(b.rectTransform, lastMouse, null));
+                int hovered = IsUnderMouse(cards[selected]) ? selected : cards.FindIndex(IsUnderMouse);
                 if (hovered >= 0 && available[hovered])
                 {
                     selected = hovered;
@@ -138,8 +135,8 @@ namespace StatPicker
 
         private void Confirm()
         {
-            LastChoices[player.playerID] = Entries[selected];
-            Close(Entries[selected]);
+            LastChoices[player.playerID] = CategoryStyle.Order[selected];
+            Close(CategoryStyle.Order[selected]);
         }
 
         private void Close(StatCategory result)
@@ -147,9 +144,6 @@ namespace StatPicker
             Choice = result;
             IsOpen = false;
             Cursor.visible = cursorWasVisible;
-            GetComponent<Canvas>().enabled = false;
-            // Kept for a moment so that the waiting draw can read the choice.
-            Destroy(gameObject, 1f);
         }
 
         private void OnDestroy()
@@ -178,31 +172,23 @@ namespace StatPicker
 
         private void Refresh()
         {
-            for (int i = 0; i < buttons.Count; i++)
-            {
-                buttons[i].color = i == selected ? Selected : available[i] ? Idle : Empty;
-                labels[i].color = i == selected ? Color.black : available[i] ? Color.white : Color.gray;
-                buttons[i].transform.localScale = Vector3.one * (i == selected ? 1.06f : 1f);
-            }
+            for (int i = 0; i < cards.Count; i++) { cards[i].Select(i == selected); }
         }
 
-        private static TextMeshProUGUI AddText(Transform parent, string content, Vector2 position, Vector2 size, float fontSize)
+        private bool IsUnderMouse(CategoryCard card)
         {
-            TextMeshProUGUI text = new GameObject("Text").AddComponent<TextMeshProUGUI>();
-            Place(text.rectTransform, parent, position, size);
-            text.text = content;
-            text.alignment = TextAlignmentOptions.Center;
-            text.enableAutoSizing = true;
-            text.fontSizeMin = 14f;
-            text.fontSizeMax = fontSize;
-            return text;
+            return RectTransformUtility.RectangleContainsScreenPoint(card.Rect, lastMouse, null);
         }
 
-        private static void Place(RectTransform rect, Transform parent, Vector2 position, Vector2 size)
+        /// <summary>Font of the card names, or null if it cannot be found.</summary>
+        private static TMP_FontAsset CardFont(List<CardInfo> allowed)
         {
-            rect.SetParent(parent, false);
-            rect.sizeDelta = size;
-            rect.anchoredPosition = position;
+            return allowed
+                .Where(card => card.cardBase)
+                .Select(card => card.cardBase.GetComponent<CardInfoDisplayer>())
+                .Where(displayer => displayer && displayer.nameText)
+                .Select(displayer => displayer.nameText.font)
+                .FirstOrDefault();
         }
     }
 }

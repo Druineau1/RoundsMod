@@ -1,6 +1,6 @@
 {
     "name": "StatPicker",
-    "version_number": "0.2.1",
+    "version_number": "0.3.1",
     "website_url": "",
     "description": "Choose which stat you want before each card draw. Works with modded cards and Pick N Cards.",
     "dependencies": [
