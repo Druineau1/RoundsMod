@@ -60,12 +60,16 @@ Le README a été réécrit pour des joueurs : le principe en trois étapes, pui
 
 Pas de PRD ni d'issues : le projet est petit et mené par une seule personne. Les issues GitHub serviront après la publication, pour les bugs signalés.
 
+### Changement de nom
+
+Le mod s'appelait StatPicker ; il devient **StatLoader**. L'identifiant BepInEx, le dossier de configuration et le nom du zip changent aussi. Les mentions de StatPicker dans ce journal datent d'avant. La disponibilité du nouveau nom sur Thunderstore reste à vérifier.
+
 ### Méthode
 
 - **Comprendre un autre mod** : lire son code sur GitHub s'il existe, sinon décompiler sa `.dll` avec `ilspycmd`.
-- **Vérifier le classement** : `BepInEx/config/StatPicker/cards.tsv`, réécrit à chaque lancement.
-- **Chercher une erreur** : `BepInEx/LogOutput.log` dans le dossier du profil. Celles de sdnuor, CHC, ModdingUtils et du son existent sans lien constaté avec StatPicker.
-- **Attribuer un blocage** : relancer le même profil sans StatPicker avant de chercher plus loin.
+- **Vérifier le classement** : `BepInEx/config/StatLoader/cards.tsv`, réécrit à chaque lancement.
+- **Chercher une erreur** : `BepInEx/LogOutput.log` dans le dossier du profil. Celles de sdnuor, CHC, ModdingUtils et du son existent sans lien constaté avec StatLoader.
+- **Attribuer un blocage** : relancer le même profil sans StatLoader avant de chercher plus loin.
 
 ## Pour reprendre
 
@@ -75,7 +79,7 @@ La version 1.0.0 est prête, mais pas publiée. Elle a été préparée sans att
 
 1. Dans un petit profil avec Pick N Cards, PickTimer et RoundWithBots : le chrono ne démarre qu'après le choix de la catégorie, et le bot choisit ses cartes sans ouvrir le menu.
 2. À la souris : survoler une carte la sélectionne, cliquer la valide.
-3. En ligne, avec un joueur qui n'a pas StatPicker mais a les mêmes autres mods.
+3. En ligne, avec un joueur qui n'a pas StatLoader mais a les mêmes autres mods.
 
 La main complétée quand une catégorie est trop petite n'est testée que hors du jeu.
 

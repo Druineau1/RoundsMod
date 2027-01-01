@@ -2,7 +2,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Order, color and pictures of the category cards.</summary>
     internal static class CategoryStyle
@@ -20,11 +20,21 @@ namespace StatPicker
             Hex(0x5cbcff), Hex(0x98a2ff), Hex(0x3fd9cb), Hex(0xe08dff)
         };
 
+        public static readonly Color LoadoutColor = Hex(0xff8fc7);
+
         private const int IconSize = 128;
         private const int CardWidth = 360;
         private const int CardHeight = 540;
 
         public static Sprite[] Icons { get; private set; }
+
+        public static Sprite SaveIcon { get; private set; }
+
+        public static Sprite LoadoutIcon { get; private set; }
+
+        public static Sprite BackIcon { get; private set; }
+
+        public static Sprite NextIcon { get; private set; }
 
         public static Sprite CardFill { get; private set; }
 
@@ -35,7 +45,7 @@ namespace StatPicker
             if (CardFill) { return; }
 
             var texture = new Texture2D(2, 2, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
-            using (Stream stream = typeof(CategoryStyle).Assembly.GetManifestResourceStream("StatPicker.sprites.png"))
+            using (Stream stream = typeof(CategoryStyle).Assembly.GetManifestResourceStream("StatLoader.sprites.png"))
             using (var memory = new MemoryStream())
             {
                 stream.CopyTo(memory);
@@ -43,8 +53,45 @@ namespace StatPicker
             }
 
             Icons = Order.Select((_, i) => Cut(texture, i * IconSize, 0, IconSize, IconSize)).ToArray();
+            SaveIcon = Cut(texture, 768, IconSize, IconSize, IconSize);
+            LoadoutIcon = Cut(texture, 896, IconSize, IconSize, IconSize);
+            BackIcon = Cut(texture, 1024, IconSize, IconSize, IconSize);
+            NextIcon = Cut(texture, 768, 2 * IconSize, IconSize, IconSize);
             CardBorder = Cut(texture, 370, IconSize, CardWidth, CardHeight);
             CardFill = Cut(texture, 0, IconSize, CardWidth, CardHeight);
+        }
+
+        /// <summary>Category that stands for the strongest stat of the loadout.</summary>
+        public static StatCategory CategoryOf(Loadout loadout)
+        {
+            return loadout.Stats.Count > 0 ? CategoryOf(loadout.Stats[0]) : StatCategory.Special;
+        }
+
+        public static Color ColorOf(Loadout loadout)
+        {
+            return Colors[System.Array.IndexOf(Order, CategoryOf(loadout))];
+        }
+
+        /// <summary>Category whose color and icon stand for the stat.</summary>
+        public static StatCategory CategoryOf(LoadoutStat stat)
+        {
+            switch (stat)
+            {
+                case LoadoutStat.Damage: return StatCategory.Damage;
+                case LoadoutStat.Health:
+                case LoadoutStat.LifeSteal:
+                case LoadoutStat.Regeneration: return StatCategory.Survival;
+                case LoadoutStat.AttackSpeed: return StatCategory.FireRate;
+                case LoadoutStat.Ammo:
+                case LoadoutStat.Reload: return StatCategory.Ammo;
+                case LoadoutStat.Bullets:
+                case LoadoutStat.Bounces:
+                case LoadoutStat.BulletSpeed: return StatCategory.Projectiles;
+                case LoadoutStat.Block: return StatCategory.Block;
+                case LoadoutStat.MoveSpeed:
+                case LoadoutStat.Jump: return StatCategory.Mobility;
+                default: return StatCategory.Special;
+            }
         }
 
         // Coordinates start at the top left, as in the source picture. Unity counts from the bottom.

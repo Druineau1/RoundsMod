@@ -5,7 +5,7 @@ using System.Linq;
 using HarmonyLib;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>
     /// Asks for a category before each hand is drawn. The game only calls ReplaceCards on the
@@ -27,6 +27,9 @@ namespace StatPicker
         private static IEnumerator AskThenDraw(CardChoice choice, IEnumerator draw)
         {
             HashSet<CardInfo> pool = null;
+            Loadout loadout = null;
+            CardInfo guaranteed = null;
+            LoadoutDraws.End();
 
             if (TryPrepare(choice, out Player player, out List<CardInfo> allowed))
             {
@@ -35,14 +38,13 @@ namespace StatPicker
                 while (menu && menu.IsOpen) { yield return null; }
                 PickTimerSupport.Resume();
 
-                if (menu && menu.Choice != StatCategory.None)
-                {
-                    pool = TryBuildPool(choice, allowed, menu.Choice);
-                }
+                if (menu) { pool = TryBuildPool(choice, player, allowed, menu.Choice, out loadout, out guaranteed); }
             }
 
             while (CardFilter.Step(draw.MoveNext, pool))
             {
+                // Cards appear one by one, so the tag waits for its own.
+                if (guaranteed && LoadoutTag.TryAdd(choice, guaranteed, loadout)) { guaranteed = null; }
                 yield return draw.Current;
             }
         }
@@ -70,11 +72,20 @@ namespace StatPicker
             }
         }
 
-        private static HashSet<CardInfo> TryBuildPool(CardChoice choice, List<CardInfo> allowed, StatCategory category)
+        private static HashSet<CardInfo> TryBuildPool(CardChoice choice, Player player, List<CardInfo> allowed, StatCategory category,
+            out Loadout loadout, out CardInfo guaranteed)
         {
+            loadout = null;
+            guaranteed = null;
             try
             {
-                return CardFilter.BuildPool(choice, allowed, category);
+                loadout = LoadoutDraws.EquippedBy(player);
+                CardInfo next = loadout == null ? null : CardFilter.Next(allowed, LoadoutDraws.Left(player, loadout));
+                HashSet<CardInfo> pool = CardFilter.BuildPool(choice, allowed, category, next);
+                LoadoutDraws.Begin(player);
+                guaranteed = next;
+                if (next) { Plugin.Log.LogInfo($"{loadout.Name} guarantees {CardClassifier.CardId(next)} to player {player.playerID}: {string.Join(", ", pool.Select(CardClassifier.CardId))}"); }
+                return pool;
             }
             catch (Exception e)
             {

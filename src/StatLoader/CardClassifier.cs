@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>Finds the categories of any card, from the base game or from a mod.</summary>
     public static class CardClassifier

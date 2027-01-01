@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace StatPicker
+namespace StatLoader
 {
     /// <summary>User corrections, which take priority over detection.</summary>
     internal static class Overrides
     {
         private const string Template =
-            "# StatPicker: force the categories of a card.\n"
+            "# StatLoader: force the categories of a card.\n"
             + "# One card per line: card id = category, category\n"
             + "# Card ids are in the first column of cards.tsv, next to this file.\n"
             + "# Categories: Damage, Survival, FireRate, Ammo, Projectiles, Block, Mobility, Special\n"

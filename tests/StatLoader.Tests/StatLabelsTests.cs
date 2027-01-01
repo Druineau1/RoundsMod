@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace StatPicker.Tests
+namespace StatLoader.Tests
 {
     public class StatLabelsTests
     {
